@@ -44,8 +44,8 @@ export const HeroStage: React.FC = () => {
             A fountain of hope
           </h1>
 
-          <p className="mt-5 max-w-[600px] text-[17px] font-normal leading-[1.47] text-ink">
-            Sediba Academy in Kuruman — structured Grade R to Grade 12 education grounded in discipline, sport, and family partnership.
+          <p className="mt-5 max-w-[620px] text-[17px] font-normal leading-[1.47] text-ink">
+            Sediba Academy is a reputable English Medium Independent School. We cater for pupils from Creche-Gr 12. Registered with the Department of Education and Umalusi Accredited.
           </p>
 
           {/* Launch Status Label: bare Launch Orange text, no background or border */}
