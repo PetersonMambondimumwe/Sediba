@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors — Apple Gallery White Architecture with Sediba Royal Purple */
+  --color-gallery-white: #ffffff;
+  --color-studio-mist: #f5f5f7;
+  --color-paper-frost: #fafafc;
+  --color-hairline-silver: #d6d6d6;
+  --color-control-gray: #e6e6e8;
+  --color-ink: #1d1d1f;
+  --color-slate: #707070;
+  --color-steel: #86868b;
+  --color-brand-primary: #470185;
+  --color-brand-hover: #5c12a1;
+  --color-launch-orange: #b64400;
+
+  /* Typography — Clean geometric humanist sans pairing with SF Pro on Apple platforms */
+  --font-sf-pro-display: 'DM Sans', -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-sf-pro-text: 'DM Sans', -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+
+  /* Border Radius (28px media & feature frames, 10px controls — zero pills) */
+  --radius-control: 10px;
+  --radius-navigation: 20px;
+  --radius-card: 28px;
+  --radius-image: 28px;
+}
+
+:root {
+  --space-section: 96px;
+  --space-section-lg: 128px;
+  --space-card: 28px;
+  --space-element: 20px;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sf-pro-text);
+  background-color: var(--color-gallery-white);
+  color: var(--color-ink);
+  letter-spacing: 0px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-gallery-white);
+  color: var(--color-ink);
+  font-family: var(--font-sf-pro-text);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: 0px;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-sf-pro-display);
+  letter-spacing: 0px;
+  text-wrap: balance;
+}
+
+/* Browser surfaces themed to Sediba Academy palette */
+::selection {
+  background-color: var(--color-brand-primary);
+  color: var(--color-gallery-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Tactile Apple pointer-down response */
+.apple-press {
+  transition:
+    transform 140ms var(--ease-apple),
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.apple-press:active {
+  transform: scale(0.975);
+}
+
+/* Smooth panel transition for Highlights & Phase Planner switches */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panelEnter 420ms var(--ease-apple) both;
+}
+
+/* Scroll-linked editorial reveal (progressive enhancement; never hides content without JS) */
+.reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 680ms var(--ease-apple),
+    transform 760ms var(--ease-apple);
+}
+
+.js-motion .reveal-item[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.js-motion .reveal-item[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle gallery entrance settle on hero photograph */
+@keyframes gallerySettle {
+  from {
+    transform: scale(1.028);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-media-settle {
+  animation: gallerySettle 1400ms var(--ease-apple) forwards;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item,
+  .js-motion .reveal-item[data-visible="false"],
+  .js-motion .reveal-item[data-visible="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: opacity 200ms ease !important;
+  }
+  .panel-enter,
+  .hero-media-settle {
+    animation: none !important;
+  }
+  .apple-press:active {
+    transform: none !important;
+  }
+}
